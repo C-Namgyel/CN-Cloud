@@ -152,7 +152,6 @@ td:last-child {
 
     overflow: hidden;
     word-break: break-word;
-    max-width: 180px;
 }
 .more-btn {
     background: transparent;

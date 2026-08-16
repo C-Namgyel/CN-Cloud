@@ -201,6 +201,7 @@ function loadDir(path) {
         .then(r => r.json())
         .then(res => {
             hideLoading();
+            console.log(res)
             if (res.success) {
                 if (!res.success) return;
                 const temp = buildIndex(res.items);
@@ -214,6 +215,9 @@ function loadDir(path) {
                 }
                 console.error(res.error)
             }
+        })
+        .catch(err => {
+            console.log(err)
         });
 }
 function upload(input) {

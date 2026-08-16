@@ -7,8 +7,8 @@ const router = express.Router();
 const db = require("../db");
 
 // Storage
-// const STORAGE_ROOT = path.join(__dirname, "../uploads");
-const STORAGE_ROOT = "/storage";
+const STORAGE_ROOT = path.join(__dirname, "../uploads");
+// const STORAGE_ROOT = "/storage";
 
 // Functions
 function resolveSafePath(reqPath = "") {
@@ -67,11 +67,11 @@ const upload = multer({ storage });
 
 // APIS
 router.post("/upload", upload.single("file"), (req, res) => {
-    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: verified})
+    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: "Unauthorized"})
     res.send("Upload complete!");
 });
 router.get("/getFiles", async (req, res) => {
-    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: verified})
+    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: "Unauthorized"})
     try {
         const reqPath = req.query.path || "";
         const files = await listFolder(reqPath);
@@ -91,7 +91,7 @@ router.get("/getFiles", async (req, res) => {
     }
 });
 router.delete("/delete", async (req, res) => {
-    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: verified})
+    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: "Unauthorized"})
     try {
         const reqPath = req.body.path;
         const fullPath = resolveSafePath(reqPath);
@@ -113,7 +113,7 @@ router.delete("/delete", async (req, res) => {
     }
 });
 router.post("/rename", async (req, res) => {
-    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: verified})
+    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: "Unauthorized"})
     try {
         const oldPath = resolveSafePath(req.body.oldPath);
         const newPath = resolveSafePath(req.body.newPath);
@@ -129,7 +129,7 @@ router.post("/rename", async (req, res) => {
     }
 });
 router.post("/mkdir", async (req, res) => {
-    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: verified})
+    if (verify(req.headers["x-user-id"], req.headers.authorization?.replace("Bearer ", "")) != true) return res.status(401).json({success: false, error: "Unauthorized"})
     try {
         const fullPath = resolveSafePath(req.body.path);
         await fs.mkdir(fullPath);
